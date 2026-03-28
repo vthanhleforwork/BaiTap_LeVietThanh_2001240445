@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Khoa Công Nghệ Thông Tin - HUIT</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0d1b2a;
+      --blue: #1565c0;
+      --blue-light: #1976d2;
+      --accent: #f59e0b;
+      --accent2: #ef4444;
+      --bg: #f0f4f8;
+      --white: #ffffff;
+      --gray: #64748b;
+      --gray-light: #e2e8f0;
+      --sidebar-w: 230px;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background: var(--bg);
+      color: var(--navy);
+      font-size: 14px;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ===== TOP HEADER ===== */
+    #topHeader {
+      background: var(--navy);
+      color: #a0aec0;
+      padding: 6px 0;
+      overflow: hidden;
+    }
+    #topHeader .ticker-wrap {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      justify-content: flex-end;
+      padding: 0 20px;
+    }
+    .ticker-label {
+      background: var(--accent);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 3px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ticker-track {
+      overflow: hidden;
+      flex: 1;
+      max-width: 600px;
+    }
+    .ticker-inner {
+      display: flex;
+      gap: 50px;
+      white-space: nowrap;
+      animation: scrollLeft 20s linear infinite;
+    }
+    .ticker-inner a {
+      color: #a0aec0;
+      font-size: 12px;
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+    .ticker-inner a:hover { color: var(--accent); }
+    .ticker-inner span { color: #4a5568; }
+    @keyframes scrollLeft {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .top-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+    .top-links a {
+      color: #a0aec0;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.2s;
+    }
+    .top-links a:hover { color: var(--accent); }
+    .top-links .sep { color: #2d3748; }
+
+    /* ===== NAVIGATION ===== */
+    #navigation {
+      background: var(--blue);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+    }
+    #navigation .nav-inner {
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+    }
+    #navigation .nav-brand {
+      color: var(--white);
+      font-weight: 800;
+      font-size: 15px;
+      padding: 12px 20px 12px 0;
+      border-right: 1px solid rgba(255,255,255,0.2);
+      margin-right: 10px;
+      letter-spacing: 0.5px;
+    }
+    #navigation ul {
+      list-style: none;
+      display: flex;
+      flex: 1;
+    }
+    #navigation ul li { position: relative; }
+    #navigation ul li > a {
+      display: block;
+      color: rgba(255,255,255,0.9);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 14px 16px;
+      transition: background 0.2s, color 0.2s;
+      white-space: nowrap;
+    }
+    #navigation ul li > a:hover,
+    #navigation ul li > a.active {
+      background: rgba(255,255,255,0.15);
+      color: var(--white);
+    }
+    /* Dropdown */
+    #navigation ul li ul {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: var(--white);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+      border-top: 3px solid var(--accent);
+      flex-direction: column;
+      min-width: 190px;
+      z-index: 200;
+    }
+    #navigation ul li:hover > ul { display: flex; }
+    #navigation ul li ul li a {
+      color: var(--navy);
+      font-size: 13px;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--gray-light);
+    }
+    #navigation ul li ul li a:hover { background: var(--bg); color: var(--blue); }
+
+    /* ===== HEADER ===== */
+    #header {
+      background: var(--white);
+      border-bottom: 2px solid var(--gray-light);
+    }
+    #header .header-inner {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 14px 20px;
+    }
+    .logo-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+      min-width: 200px;
+    }
+    .logo-icon {
+      width: 54px;
+      height: 54px;
+      background: linear-gradient(135deg, var(--blue) 60%, var(--accent) 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      color: white;
+      font-weight: 900;
+      box-shadow: 0 4px 12px rgba(21,101,192,0.3);
+    }
+    .logo-text { line-height: 1.2; }
+    .logo-text strong { font-size: 16px; color: var(--blue); font-weight: 800; display: block; }
+    .logo-text span { font-size: 11px; color: var(--gray); }
+    .banner {
+      flex: 1;
+      height: 82px;
+      background: linear-gradient(120deg, var(--navy) 0%, var(--blue) 40%, #42a5f5 100%);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      padding: 0 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .banner::before {
+      content: '';
+      position: absolute;
+      right: -30px; top: -30px;
+      width: 160px; height: 160px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 50%;
+    }
+    .banner::after {
+      content: '';
+      position: absolute;
+      right: 60px; bottom: -50px;
+      width: 120px; height: 120px;
+      background: rgba(245,158,11,0.15);
+      border-radius: 50%;
+    }
+    .banner-text h2 {
+      color: var(--white);
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .banner-text p { color: rgba(255,255,255,0.75); font-size: 12px; margin-top: 3px; }
+    .banner-badge {
+      margin-left: auto;
+      background: var(--accent);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 11px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      z-index: 1;
+      white-space: nowrap;
+    }
+
+    /* ===== MAIN LAYOUT ===== */
+    #mainLayout {
+      display: flex;
+      gap: 20px;
+      padding: 20px;
+      align-items: flex-start;
+    }
+
+    /* ===== SIDEBAR ===== */
+    #sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+    }
+    .sidebar-block {
+      background: var(--white);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      margin-bottom: 16px;
+    }
+    .sidebar-title {
+      background: var(--blue);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 10px 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sidebar-title::before { content: '▌'; color: var(--accent); }
+    .sidebar-list { list-style: none; }
+    .sidebar-list li a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      color: var(--navy);
+      font-size: 13px;
+      border-bottom: 1px solid var(--gray-light);
+      transition: background 0.15s, color 0.15s;
+    }
+    .sidebar-list li:last-child a { border-bottom: none; }
+    .sidebar-list li a:hover { background: #ebf4ff; color: var(--blue); }
+    .sidebar-list li a .dot {
+      width: 6px; height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .sidebar-product {
+      padding: 12px 14px;
+    }
+    .product-card-s {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--gray-light);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .product-card-s:last-child { border-bottom: none; }
+    .product-card-s:hover .prod-name { color: var(--blue); }
+    .prod-img-s {
+      width: 44px; height: 44px;
+      background: var(--bg);
+      border-radius: 8px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    .prod-name { font-size: 12px; font-weight: 600; color: var(--navy); line-height: 1.3; }
+    .prod-price { font-size: 12px; color: var(--accent2); font-weight: 700; margin-top: 2px; }
+
+    /* ===== CONTENT AREA ===== */
+    #contentArea { flex: 1; min-width: 0; }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .section-heading h3 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .section-heading .line {
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(to right, var(--blue-light), transparent);
+      border-radius: 2px;
+    }
+    .section-heading .tag {
+      background: var(--accent);
+      color: var(--navy);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+
+    /* Items Grid */
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .item-card {
+      background: var(--white);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+    .item-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    .item-thumb {
+      width: 100%;
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+      position: relative;
+      overflow: hidden;
+    }
+    .item-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 10px;
+      transition: transform 0.3s ease;
+    }
+    .item-card:hover .item-thumb img {
+      transform: scale(1.07);
+    }
+    .item-badge {
+      position: absolute;
+      top: 8px; left: 8px;
+      background: var(--blue);
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .item-badge.hot { background: var(--accent2); }
+    .item-badge.new { background: #16a34a; }
+    .item-body { padding: 12px; }
+    .item-body h4 { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 5px; line-height: 1.35; }
+    .item-body p { font-size: 12px; color: var(--gray); line-height: 1.55; }
+    .item-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-top: 1px solid var(--gray-light);
+      font-size: 11px;
+      color: var(--gray);
+    }
+    .item-footer .price { font-size: 13px; color: var(--accent2); font-weight: 700; }
+    .item-footer .date { color: #94a3b8; }
+    .btn-read {
+      background: var(--blue);
+      color: white;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 5px;
+      transition: background 0.2s;
+    }
+    .btn-read:hover { background: var(--navy); }
+
+    /* News items (2 columns) */
+    .news-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .news-card {
+      background: var(--white);
+      border-radius: 10px;
+      display: flex;
+      gap: 12px;
+      padding: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      transition: box-shadow 0.2s;
+      cursor: pointer;
+    }
+    .news-card:hover { box-shadow: 0 6px 18px rgba(0,0,0,0.1); }
+    .news-thumb {
+      width: 80px; height: 72px;
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+    .news-info h4 { font-size: 13px; font-weight: 700; color: var(--navy); line-height: 1.35; margin-bottom: 5px; }
+    .news-info p { font-size: 11px; color: var(--gray); line-height: 1.5; }
+    .news-info .meta { font-size: 11px; color: #94a3b8; margin-top: 6px; }
+
+    /* ===== FOOTER ===== */
+    #footer {
+      background: var(--navy);
+      color: #a0aec0;
+      padding: 32px 20px 0;
+      margin-top: 10px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 30px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid #2d3748;
+    }
+    .footer-col h4 {
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--accent);
+      display: inline-block;
+    }
+    .footer-col p { font-size: 12px; line-height: 1.8; color: #718096; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 7px; }
+    .footer-col ul li a { color: #718096; font-size: 12px; transition: color 0.2s; }
+    .footer-col ul li a:hover { color: var(--accent); }
+
+    .sv-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid #2d3748;
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .sv-card .sv-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .sv-card .sv-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #718096;
+      margin-bottom: 5px;
+    }
+    .sv-card .sv-row span:last-child { color: #a0aec0; font-weight: 500; }
+
+    .footer-bottom {
+      text-align: center;
+      padding: 14px 0;
+      font-size: 12px;
+      color: #4a5568;
+    }
+    .footer-bottom strong { color: #718096; }
+  </style>
+</head>
+<body>
+
+<!-- ===== TOP HEADER ===== -->
+<div id="topHeader">
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <div class="ticker-inner">
+        <a href="#">🔥 Điện thoại iPhone 15 Pro Max giảm 15% cuối tuần này</a>
+        <span>|</span>
+        <a href="#">📰 Tin: Hội thảo Công nghệ AI tại HUIT tháng 4/2026</a>
+        <span>|</span>
+        <a href="#">🛒 Sản phẩm: Laptop Gaming RTX 4060 giá tốt nhất</a>
+        <span>|</span>
+        <a href="#">📢 Thông báo: Đăng ký học phần HK2 2025-2026</a>
+        <span>|</span>
+        <a href="#">🔥 Điện thoại iPhone 15 Pro Max giảm 15% cuối tuần này</a>
+        <span>|</span>
+        <a href="#">📰 Tin: Hội thảo Công nghệ AI tại HUIT tháng 4/2026</a>
+        <span>|</span>
+        <a href="#">🛒 Sản phẩm: Laptop Gaming RTX 4060 giá tốt nhất</a>
+        <span>|</span>
+        <a href="#">📢 Thông báo: Đăng ký học phần HK2 2025-2026</a>
+      </div>
+    </div>
+    <div class="top-links">
+      <a href="#">🛍️ Sản phẩm</a>
+      <span class="sep">|</span>
+      <a href="#">📰 Tin tức</a>
+      <span class="sep">|</span>
+      <a href="#">📞 Liên hệ</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== NAVIGATION ===== -->
+<div id="navigation">
+  <div class="nav-inner">
+    <div class="nav-brand">🎓 HUIT – CNTT</div>
+    <ul>
+      <li><a href="#" class="active">Trang chủ</a></li>
+      <li>
+        <a href="#">Giới thiệu ▾</a>
+        <ul>
+          <li><a href="#">Lịch sử Khoa</a></li>
+          <li><a href="#">Ban lãnh đạo</a></li>
+          <li><a href="#">Cơ sở vật chất</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#">Đào tạo ▾</a>
+        <ul>
+          <li><a href="#">Đại học chính quy</a></li>
+          <li><a href="#">Cao học</a></li>
+          <li><a href="#">Chương trình liên kết</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#">Sản phẩm ▾</a>
+        <ul>
+          <li><a href="#">Điện thoại</a></li>
+          <li><a href="#">Laptop</a></li>
+          <li><a href="#">Phụ kiện</a></li>
+        </ul>
+      </li>
+      <li><a href="#">Tin tức</a></li>
+      <li>
+        <a href="#">Nghiên cứu ▾</a>
+        <ul>
+          <li><a href="#">Đề tài NCKH</a></li>
+          <li><a href="#">Hội thảo</a></li>
+        </ul>
+      </li>
+      <li><a href="#">Liên hệ</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== HEADER ===== -->
+<div id="header">
+  <div class="header-inner">
+    <div class="logo-box">
+      <div class="logo-icon">IT</div>
+      <div class="logo-text">
+        <strong>HUIT – CNTT</strong>
+        <span>Khoa Công Nghệ Thông Tin</span>
+      </div>
+    </div>
+    <div class="banner">
+      <div class="banner-text">
+        <h2>Chắp cánh ước mơ công nghệ</h2>
+        <p>Trường Đại học Công Thương TP.HCM — Đào tạo nguồn nhân lực chất lượng cao</p>
+      </div>
+      <div class="banner-badge">🎯 Tuyển sinh 2026</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MAIN LAYOUT ===== -->
+<div id="mainLayout">
+
+  <!-- ===== SIDEBAR ===== -->
+  <div id="sidebar">
+
+    <div class="sidebar-block">
+      <div class="sidebar-title">Danh mục sản phẩm</div>
+      <ul class="sidebar-list">
+        <li><a href="#"><span class="dot"></span>Điện thoại</a></li>
+        <li><a href="#"><span class="dot"></span>Laptop & Máy tính</a></li>
+        <li><a href="#"><span class="dot"></span>Phụ kiện công nghệ</a></li>
+        <li><a href="#"><span class="dot"></span>Thiết bị âm thanh</a></li>
+        <li><a href="#"><span class="dot"></span>Màn hình & TV</a></li>
+        <li><a href="#"><span class="dot"></span>Camera & Chụp ảnh</a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-block">
+      <div class="sidebar-title">Sản phẩm nổi bật</div>
+      <div class="sidebar-product">
+        <div class="product-card-s">
+          <div class="prod-img-s">📱</div>
+          <div>
+            <div class="prod-name">iPhone 15 Pro Max 256GB</div>
+            <div class="prod-price">28.990.000 đ</div>
+          </div>
+        </div>
+        <div class="product-card-s">
+          <div class="prod-img-s">💻</div>
+          <div>
+            <div class="prod-name">MacBook Air M3 16GB</div>
+            <div class="prod-price">32.500.000 đ</div>
+          </div>
+        </div>
+        <div class="product-card-s">
+          <div class="prod-img-s">🎧</div>
+          <div>
+            <div class="prod-name">AirPods Pro 2nd Gen</div>
+            <div class="prod-price">6.490.000 đ</div>
+          </div>
+        </div>
+        <div class="product-card-s">
+          <div class="prod-img-s">⌚</div>
+          <div>
+            <div class="prod-name">Apple Watch Series 9</div>
+            <div class="prod-price">10.990.000 đ</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-block">
+      <div class="sidebar-title">Liên kết nhanh</div>
+      <ul class="sidebar-list">
+        <li><a href="#"><span class="dot"></span>Tra cứu điểm thi</a></li>
+        <li><a href="#"><span class="dot"></span>Thời khóa biểu</a></li>
+        <li><a href="#"><span class="dot"></span>Đăng ký học phần</a></li>
+        <li><a href="#"><span class="dot"></span>Thư viện số</a></li>
+        <li><a href="#"><span class="dot"></span>Hỗ trợ sinh viên</a></li>
+      </ul>
+    </div>
+
+  </div>
+  <!-- END SIDEBAR -->
+
+  <!-- ===== CONTENT AREA ===== -->
+  <div id="contentArea">
+
+    <!-- Products Section -->
+    <div class="section-heading">
+      <h3>🛒 Sản phẩm nổi bật</h3>
+      <div class="line"></div>
+      <div class="tag">HOT</div>
+    </div>
+    <div class="items-grid">
+
+      <div class="item-card">
+        <div class="item-thumb" style="background:linear-gradient(135deg,#dbeafe,#93c5fd)">
+          <img src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcR3MMbtGePJQJhK4pmDQBhaNCbgKOkPIw1uk0fA7lS31mTqYWPPyQtYvTozOjuLDFEROEVrzkbgi5zCesqlcL-9n3oz97zy2QhIkA4Tdx9MEsBclH8EtM3iYPFJRxoB7j2EIloglQ&usqp=CAc" alt=""><div class="item-badge hot">-15%</div>
+        </div>
+        <div class="item-body">
+          <h4>iPhone 15 Pro Max 256GB</h4>
+          <p>Chip A17 Pro, camera 48MP, titan cao cấp, màn hình Super Retina XDR.</p>
+        </div>
+        <div class="item-footer">
+          <span class="price">28.990.000 đ</span>
+          <a href="#" class="btn-read">Xem</a>
+        </div>
+      </div>
+
+      <div class="item-card">
+        <div class="item-thumb" style="background:linear-gradient(135deg,#dcfce7,#86efac)">
+          <img src="https://product.hstatic.net/1000379731/product/tai_xuong__4__defa0ac963ba481283f3022f9335218b.png" alt=""><div class="item-badge new">MỚI</div>
+        </div>
+        <div class="item-body">
+          <h4>MacBook Air M3 16GB/512GB</h4>
+          <p>Chip M3, pin 18 giờ, màn hình Liquid Retina 13.6 inch sắc nét.</p>
+        </div>
+        <div class="item-footer">
+          <span class="price">32.500.000 đ</span>
+          <a href="#" class="btn-read">Xem</a>
+        </div>
+      </div>
+
+      <div class="item-card">
+        <div class="item-thumb" style="background:linear-gradient(135deg,#fef9c3,#fde68a)">
+          <img src="https://cdn2.cellphones.com.vn/insecure/rs:fill:0:358/q:90/plain/https://cellphones.com.vn/media/catalog/product/a/i/airpods-pro-2nd-generation-2023_1__1.jpg" alt="AirPods Pro 2nd Generation">
+        </div>
+        <div class="item-body">
+          <h4>AirPods Pro 2nd Generation</h4>
+          <p>Chống ồn chủ động, âm thanh Spatial Audio, pin 30 giờ với hộp sạc.</p>
+        </div>
+        <div class="item-footer">
+          <span class="price">6.490.000 đ</span>
+          <a href="#" class="btn-read">Xem</a>
+        </div>
+      </div>
+
+      <div class="item-card">
+        <div class="item-thumb" style="background:linear-gradient(135deg,#fce7f3,#f9a8d4)">
+          <img src="https://cdn2.cellphones.com.vn/insecure/rs:fill:0:358/q:90/plain/https://cellphones.com.vn/media/catalog/product/s/o/sony-zv-e10-ii_3_.jpg" alt="Sony ZV-E10 II"><div class="item-badge">BÁN CHẠY</div>
+        </div>
+        <div class="item-body">
+          <h4>Sony ZV-E10 II Kit 16-50mm</h4>
+          <p>Máy ảnh mirrorless 26MP, quay 4K, lý tưởng cho content creator.</p>
+        </div>
+        <div class="item-footer">
+          <span class="price">18.900.000 đ</span>
+          <a href="#" class="btn-read">Xem</a>
+        </div>
+      </div>
+
+      <div class="item-card">
+        <div class="item-thumb" style="background:linear-gradient(135deg,#ede9fe,#c4b5fd)">
+          <img src="https://cdn2.cellphones.com.vn/insecure/rs:fill:0:358/q:90/plain/https://cellphones.com.vn/media/catalog/product/g/5/g5-odyssey-gaming-monitor.jpg" alt="Samsung Odyssey G5">
+        </div>
+        <div class="item-body">
+          <h4>Samsung 27" Odyssey G5 QHD</h4>
+          <p>Màn hình gaming 165Hz, 1ms, độ phân giải 2K, VA panel cong.</p>
+        </div>
+        <div class="item-footer">
+          <span class="price">7.290.000 đ</span>
+          <a href="#" class="btn-read">Xem</a>
+        </div>
+      </div>
+
+      <div class="item-card">
+        <div class="item-thumb" style="background:linear-gradient(135deg,#ffedd5,#fdba74)">
+          <img src="https://cdn2.cellphones.com.vn/insecure/rs:fill:0:358/q:90/plain/https://cellphones.com.vn/media/catalog/product/a/p/apple-watch-series-9_1_.jpg" alt="Apple Watch Series 9"><div class="item-badge new">MỚI</div>
+        </div>
+        <div class="item-body">
+          <h4>Apple Watch Series 9 GPS 45mm</h4>
+          <p>Chip S9, màn hình sáng hơn 2000 nits, tính năng sức khỏe toàn diện.</p>
+        </div>
+        <div class="item-footer">
+          <span class="price">10.990.000 đ</span>
+          <a href="#" class="btn-read">Xem</a>
+        </div>
+      </div>
+
+    </div>
+    <!-- end items-grid -->
+
+    <!-- News Section -->
+    <div class="section-heading">
+      <h3>📰 Tin tức & Sự kiện</h3>
+      <div class="line"></div>
+      <div class="tag">MỚI NHẤT</div>
+    </div>
+    <div class="news-grid">
+
+      <div class="news-card">
+        <div class="news-thumb">🤖</div>
+        <div class="news-info">
+          <h4>Hội thảo AI & Công nghệ tại HUIT 2026</h4>
+          <p>Sự kiện quy tụ chuyên gia từ các tập đoàn hàng đầu, thảo luận về ứng dụng AI trong giáo dục.</p>
+          <div class="meta">📅 20/03/2026 &nbsp;•&nbsp; 👁️ 1.2k lượt xem</div>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <div class="news-thumb">🎓</div>
+        <div class="news-info">
+          <h4>Thông báo đăng ký học phần HK2 năm học 2025-2026</h4>
+          <p>Sinh viên đăng nhập hệ thống trước ngày 5/4/2026 để đăng ký học phần đúng hạn.</p>
+          <div class="meta">📅 10/03/2026 &nbsp;•&nbsp; 👁️ 3.4k lượt xem</div>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <div class="news-thumb">🏆</div>
+        <div class="news-info">
+          <h4>Sinh viên CNTT đoạt giải nhất cuộc thi lập trình quốc gia</h4>
+          <p>Nhóm sinh viên năm 3 xuất sắc vượt qua 500 đội thi để giành giải quán quân 2026.</p>
+          <div class="meta">📅 05/03/2026 &nbsp;•&nbsp; 👁️ 5.7k lượt xem</div>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <div class="news-thumb">📱</div>
+        <div class="news-info">
+          <h4>Apple ra mắt iPhone 16 series với tính năng AI đột phá</h4>
+          <p>Apple Intelligence tích hợp sâu vào iOS 18, đánh dấu kỷ nguyên mới cho điện thoại thông minh.</p>
+          <div class="meta">📅 01/03/2026 &nbsp;•&nbsp; 👁️ 8.1k lượt xem</div>
+        </div>
+      </div>
+
+    </div>
+    <!-- end news-grid -->
+
+  </div>
+  <!-- END CONTENT AREA -->
+
+</div>
+<!-- END MAIN LAYOUT -->
+
+<!-- ===== FOOTER ===== -->
+<div id="footer">
+  <div class="footer-grid">
+
+    <div class="footer-col">
+      <h4>Thông tin sinh viên</h4>
+      <div class="sv-card">
+        <div class="sv-name">👤 Lê Việt Thành</div>
+        <div class="sv-row"><span>Mã số SV:</span><span>2001240445</span></div>
+        <div class="sv-row"><span>Lớp:</span><span>15DHTH07</span></div>
+        <div class="sv-row"><span>Ngày sinh:</span><span>11/12/2006</span></div>
+        <div class="sv-row"><span>Khoa:</span><span>Công Nghệ Thông Tin</span></div>
+        <div class="sv-row"><span>Trường:</span><span>HUIT</span></div>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Liên kết</h4>
+      <ul>
+        <li><a href="#">Trang chủ</a></li>
+        <li><a href="#">Giới thiệu</a></li>
+        <li><a href="#">Đào tạo</a></li>
+        <li><a href="#">Sản phẩm</a></li>
+        <li><a href="#">Tin tức</a></li>
+        <li><a href="#">Liên hệ</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Hỗ trợ</h4>
+      <ul>
+        <li><a href="#">Tra cứu điểm</a></li>
+        <li><a href="#">Thời khóa biểu</a></li>
+        <li><a href="#">Đăng ký học phần</a></li>
+        <li><a href="#">Thư viện số</a></li>
+        <li><a href="#">Hỗ trợ sinh viên</a></li>
+        <li><a href="#">Báo lỗi hệ thống</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Liên hệ</h4>
+      <p>
+        📍 140 Lê Trọng Tấn, Tây Thạnh, Tân Phú, TP.HCM<br/><br/>
+        📞 (028) 3816 1673<br/><br/>
+        ✉️ khoa.cntt@huit.edu.vn<br/><br/>
+        🌐 cntt.huit.edu.vn
+      </p>
+    </div>
+
+  </div>
+  <div class="footer-bottom">
+    © 2026 Khoa CNTT – HUIT &nbsp;|&nbsp;
+    <strong>Bài tập: Lê Việt Thành – MSSV: 2001240445 – Lớp: 15DHTH07</strong>
+    &nbsp;|&nbsp; Thiết kế bởi sinh viên CNTT
+  </div>
+</div>
+
+</body>
+</html>
